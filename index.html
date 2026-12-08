@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crystal Chen</title>
-<meta name="description" content="Crystal Chen — CS student at Johns Hopkins. Dishcovery and other projects.">
+<meta name="description" content="Crystal Chen, CS and Applied Math student at Johns Hopkins. Experience, research, and projects.">
 <style>
   :root {
     --bg: #FFFFFF;
@@ -79,6 +79,9 @@
   .project .links a { text-decoration: none; font-weight: 600; }
   .project .links a:hover { text-decoration: underline; }
   .note { color: var(--dim); font-size: 14px; margin-top: 24px; }
+  .meta { color: var(--dim); font-size: 13.5px; margin-bottom: 10px; }
+  .project ul.points { padding-left: 20px; font-size: 15px; }
+  .project ul.points li + li { margin-top: 6px; }
 
   .demo-window {
     border: 1px solid var(--edge); border-radius: 10px; overflow: hidden;
@@ -115,6 +118,7 @@
   <div class="bar">
     <a class="brand" href="#top">Crystal Chen</a>
     <nav>
+      <a href="#experience">Experience</a>
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
@@ -133,7 +137,6 @@
     <ul class="contact">
       <li><a href="mailto:thisiscrystalchen@gmail.com">Email</a></li>
       <li><a href="mailto:cchen323@jh.edu">School Email</a></li>
-      <li><a href="https://github.com/crystalc225" target="_blank" rel="noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/crystalchen225/" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
   </aside>
@@ -142,22 +145,63 @@
     <section class="intro">
       <h2>About Me</h2>
       <p>
-        Hi! I'm Crystal Chen, a current Computer Science &amp; Applied Math and Statistics junior at Johns
-        Hopkins University. I do AI research on campus, building tools for a data donation platform, and I
-        work as a course assistant for the CS department. Outside of school I like to travel and try new food.
+        Hi! I'm Crystal Chen, a Computer Science &amp; Applied Math and Statistics junior at Johns Hopkins
+        University. Outside of school I'm a really big foodie. I love sushi, I like to cook and bake, and I
+        love to travel and try new food. I also play badminton and do ballroom Latin dance.
       </p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="project">
+        <h3>AI Engineer / SWE Intern, LinkerVision</h3>
+        <p class="meta">May 2026 &ndash; Aug 2026</p>
+        <ul class="points">
+          <li>Co-designed PilotScoring, a Kubernetes scheduler plugin that looks at GPU capacity, resource
+            utilization, and cluster health to spread video analysis workloads across federated clusters.</li>
+          <li>Led a redesign to a config-driven setup with safe defaults, so scheduling parameters can change
+            without redeploying code. Wrote and tested Dockerfiles for the containerized services.</li>
+          <li>Presented the platform to 500+ enterprise partners at Computex 2026, answering questions on GPU
+            scheduling and cluster failover and bringing feedback back to the roadmap.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="research">
       <h2>Research</h2>
-      <p>
-        I'm part of a research project building a platform where people can donate their ChatGPT, Claude, and
-        Gemini conversation exports for study, under Professor Kristina Gligorić. I built the frontend review
-        tool: PII detection for things like emails and SSNs, keyword filtering, pagination, and CSV/JSON
-        export. Right now we're interviewing users and collecting more data on how willing people actually
-        are to share this kind of data and how they react to the privacy safeguards, to help figure out what
-        to improve.
-      </p>
+
+      <div class="project">
+        <h3>AI and Data Privacy, Johns Hopkins University</h3>
+        <p class="meta">Undergraduate Researcher &middot; Sept 2025 &ndash; Sept 2026</p>
+        <p class="desc">
+          I worked on a research project building a platform where people can donate their ChatGPT, Claude, and
+          Gemini conversation exports for study, under Professor Kristina Gligorić. I built the frontend review
+          tool: PII detection for things like emails and SSNs, keyword filtering, pagination, and CSV/JSON
+          export. We also ran user testing and a survey on how willing people are to share this kind of data;
+          88% said personal data risk was their main hesitation, which shaped what we built next.
+        </p>
+      </div>
+
+      <div class="project">
+        <h3><a href="https://arxiv.org/abs/2505.09205" target="_blank" rel="noopener">HMamba: Hyperbolic Mamba for Sequential Recommendation</a></h3>
+        <p class="meta">Co-author &middot; ACM Transactions on Information Systems (TOIS) &middot; May 2026</p>
+        <p class="desc">
+          Sequential recommenders predict what you'll want next from your history. Transformer models do this
+          well but slow down on long histories, since attention scales quadratically. Mamba is linear-time,
+          but it works in flat Euclidean space, which distorts the tree-like structure of preferences (like
+          genre &rarr; subgenre &rarr; item). HMamba runs Mamba in hyperbolic space, which fits hierarchies
+          naturally, so it gets both the speed and the better modeling.
+        </p>
+        <p class="desc">
+          I assisted with the Python preprocessing for the sequential datasets (up to 1.34M user-item
+          interactions) and the benchmark evaluation across 5 real-world datasets, looking at accuracy,
+          sequence length, training time, and GPU memory. HMamba improved NDCG@10 by up to 11.3% over the best
+          baseline, and compared to attention-based models it trained 3.2&times; faster with 18&ndash;22% less
+          GPU memory.
+        </p>
+        <div class="links"><a href="https://arxiv.org/abs/2505.09205" target="_blank" rel="noopener">Paper (arXiv) &rarr;</a></div>
+      </div>
     </section>
 
     <section id="projects">
@@ -185,7 +229,6 @@
           First load can take 30-60s (free-tier hosting spins down when idle). Runs on gpt-4o-mini to keep the
           demo cheap to run.
         </p>
-        <!-- dishcovery repo is private for now - add a "Source" link back here once/if you make it public -->
       </div>
 
       <p class="note">More projects going up here as I finish them.</p>
@@ -195,19 +238,23 @@
       <h2>Skills</h2>
       <div class="skills-tags">
         <span>Python</span>
-        <span>Java</span>
-        <span>C</span>
         <span>C++</span>
+        <span>C</span>
+        <span>Java</span>
         <span>Go</span>
-        <span>HTML/CSS</span>
         <span>JavaScript</span>
+        <span>TypeScript</span>
+        <span>SQL</span>
+        <span>HTML/CSS</span>
+        <span>PyTorch</span>
+        <span>NumPy</span>
+        <span>Pandas</span>
+        <span>React</span>
         <span>Flask</span>
         <span>FastAPI</span>
-        <span>LINE Bot SDK</span>
-        <span>Git</span>
-        <span>Render</span>
         <span>Docker</span>
-        <span>React</span>
+        <span>Kubernetes</span>
+        <span>Git</span>
       </div>
     </section>
   </main>
